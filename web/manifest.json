@@ -1,6 +1,6 @@
 {
-    "name": "app",
-    "short_name": "app",
+    "name": "app_meals",
+    "short_name": "app_meals",
     "start_url": ".",
     "display": "standalone",
     "background_color": "#0175C2",

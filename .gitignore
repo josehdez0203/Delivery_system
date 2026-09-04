@@ -32,6 +32,9 @@ migrate_working_dir/
 .pub/
 /build/
 /coverage/
+/server/tmp/
+/server/.env
+/server/bin/
 
 # Symbolication related
 app.*.symbols
@@ -44,7 +47,8 @@ app.*.map.json
 /android/app/profile
 /android/app/release
 
-# server 
-/server/build
-/server/postgres
+# postgres_data
 /server/node_modules
+/server/build
+server/postgres
+/server/tmp

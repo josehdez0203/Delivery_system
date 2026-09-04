@@ -1,33 +1,52 @@
-<p align="center">
-  <a href="https://www.planck.biz/" target="blank"><img src="https://play-lh.googleusercontent.com/d__eJWphVBKSH5WvOumfF7GrEnn0MkIshq0CbCAhezMKHsk0-Qnf4HuQ6aPYcEPD8GQ=w480-h960-rw" width="200" alt="Planck Logo" /></a>
-</p>
+# App Meals API
 
-# James Server Lili
+## Inicio local
 
-### [Demo Play Store](https://play.google.com/store/apps/details?id=com.ivc.lili)
+```sh
+cp .env.example .env
+make db-up
+make migrate-up
+set -a; source .env; set +a
+make run
+```
 
-1. Instalar PM2
-  ```
-  sudo npm install pm2 -g
-  ```
+Para desarrollo local, la API usa por defecto la base `delivery` del Compose y
+un secreto JWT de desarrollo. En producción debes definir `DATABASE_URL` y
+`JWT_SECRET` explícitamente.
 
-2. Instalar NestJS
-  > npm i -g @nestjs/cli
+Para detener PostgreSQL sin borrar los datos:
 
-3. Instalar las dependencias
-  > npm install
+```sh
+make db-down
+```
 
-4. Levantar la base de datos
-  ```
-  docker-compose up -d
-  ```
+Después de modificar `queries/` o `migrations/`, regenera el acceso a datos:
 
-3. Compilar el source
-  > npm run build
+```sh
+make sqlc-generate
+```
 
-4. Ejecutar el main
-  ```
-  pm2 start dist/main.js --name JAMES
-  ```
+Este comando utiliza la instalación global de `sqlc`; el proyecto no descarga
+ni mantiene una copia local del CLI.
 
-##### [Powered by Juan Pablo Guamán Rodríguez (Planck)](https://www.planck.biz/)
+## Autenticación
+
+Registro:
+
+```http
+POST /auth/register
+Content-Type: application/json
+
+{"username":"Jose","email":"jose@example.com","password":"secret123"}
+```
+
+Inicio de sesión:
+
+```http
+POST /auth/login
+Content-Type: application/json
+
+{"email":"jose@example.com","password":"secret123"}
+```
+
+Ambos endpoints devuelven el usuario público y un JWT válido durante 24 horas.
